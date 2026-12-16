@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaMed | European Medical Imaging Spare Parts</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cairo for Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#163A5F',
+                            900: '#0F294A',
+                            950: '#091A2E',
+                        },
+                        medcyan: {
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                            700: '#0369A1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-medcyan-600 selection:text-white">
+
+    <!-- Top EU Verification Banner -->
+    <div class="bg-navy-950 text-slate-200 text-xs py-2 px-4 border-b border-navy-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 text-center sm:text-left">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-medcyan-500 animate-pulse"></span>
+                <span data-i18n="top_banner_left">EU Medical Sourcing Hub • Wrocław, Poland (European Union)</span>
+            </div>
+            <div class="text-slate-300 font-medium" data-i18n="top_banner_right">
+                Direct B2B Dispatch to GCC &amp; MENA (3–5 Business Days via DHL / FedEx)
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo: NexaMed -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 flex items-center justify-center text-white shadow-md group-hover:bg-navy-800 transition">
+                        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="8" cy="16" r="2.5" fill="#0EA5E9"/>
+                            <circle cx="24" cy="16" r="2.5" fill="#0EA5E9"/>
+                            <circle cx="16" cy="7" r="2" stroke="white" stroke-width="1.8"/>
+                            <circle cx="16" cy="25" r="2" stroke="white" stroke-width="1.8"/>
+                            <path d="M10.5 16H13L14.8 11.5L17.2 20.5L19 16H21.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9.8 14.2L14.4 8.6M22.2 14.2L17.6 8.6M9.8 17.8L14.4 23.4M22.2 17.8L17.6 23.4" stroke="#0EA5E9" stroke-width="1.2" stroke-opacity="0.7"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-extrabold tracking-tight text-navy-900 leading-none">Nexa<span class="text-medcyan-600">Med</span></span>
+                        <span class="block text-[11px] font-semibold tracking-wider text-slate-500 mt-1" data-i18n="brand_sub">Wrocław, Poland (EU)</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#why-nexamed" class="hover:text-navy-900 transition" data-i18n="nav_why">Why NexaMed</a>
+                    <a href="#specialties" class="hover:text-navy-900 transition" data-i18n="nav_specialties">Specialties</a>
+                    <a href="#how-it-works" class="hover:text-navy-900 transition" data-i18n="nav_how">How It Works</a>
+                    <a href="#about" class="hover:text-navy-900 transition" data-i18n="nav_about">About</a>
+                </nav>
+
+                <!-- Right Actions: Language Globe Dropdown & Primary CTA -->
+                <div class="flex items-center gap-3">
+                    <div class="relative" id="langSwitcherWrapper">
+                        <button type="button" onclick="toggleLangDropdown(event)" id="langBtn"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-navy-900 hover:bg-slate-100 transition"
+                            aria-haspopup="true" aria-expanded="false" title="Select Language">
+                            <i data-lucide="globe" class="w-4 h-4 text-medcyan-600"></i>
+                            <span id="currentLangLabel">EN</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+                        </button>
+
+                        <div id="langDropdown"
+                            class="hidden absolute right-0 mt-2 w-40 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs">
+                            <button type="button" onclick="setLanguage('en')"
+                                class="w-full px-3.5 py-2 text-left hover:bg-slate-50 flex items-center justify-between font-semibold text-navy-900">
+                                <span>English</span>
+                                <span class="text-[10px] font-bold text-slate-400">EN</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('ar')"
+                                class="w-full px-3.5 py-2 text-left hover:bg-slate-50 flex items-center justify-between font-arabic font-bold text-navy-900">
+                                <span>العربية</span>
+                                <span class="text-[10px] font-sans font-bold text-slate-400">AR</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('pl')"
+                                class="w-full px-3.5 py-2 text-left hover:bg-slate-50 flex items-center justify-between font-semibold text-navy-900">
+                                <span>Polski</span>
+                                <span class="text-[10px] font-bold text-slate-400">PL</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <a href="#rfq-form" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-medcyan-600 hover:bg-medcyan-700 text-white text-sm font-semibold shadow-sm hover:shadow transition">
+                        <span data-i18n="nav_cta">Request a Part Quote</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white py-20 lg:py-28">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#0EA5E9 1px, transparent 1px); background-size: 28px 28px;"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="flex flex-wrap gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-medcyan-400 text-xs font-semibold">
+                            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="badge_eng">Biomedical Engineer • MSc in Administration in International Organizations (Poland)</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-medcyan-400 text-xs font-semibold">
+                            <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="badge_video">Live Pre-Shipment Video Check</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-medcyan-400 text-xs font-semibold">
+                            <i data-lucide="plane" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="badge_shipping">DHL/FedEx 3-5 Day Air Express</span>
+                        </span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        <span data-i18n="hero_title_main">European Medical Imaging Spare Parts</span> — <span class="text-medcyan-400" data-i18n="hero_title_accent">Sourced &amp; Verified in Poland</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl" data-i18n="hero_desc">
+                        Direct B2B sourcing and pre-shipment technical verification of CT, MRI, X-Ray, and Ultrasound imaging spare parts from certified EU suppliers and refurbishment centers to healthcare facilities &amp; maintenance providers across the Arab region (GCC &amp; MENA).
+                    </p>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4">
+                        <a href="#rfq-form" class="inline-flex justify-center items-center gap-2 px-7 py-4 rounded-xl bg-medcyan-600 hover:bg-medcyan-500 text-white font-bold text-base shadow-lg shadow-navy-950/50 transition transform hover:-translate-y-0.5">
+                            <i data-lucide="file-search" class="w-5 h-5"></i>
+                            <span data-i18n="hero_cta_primary">Request a Part Quote</span>
+                        </a>
+                        <a href="#how-it-works" class="inline-flex justify-center items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base transition">
+                            <span data-i18n="hero_cta_secondary">How Verification Works</span>
+                        </a>
+                    </div>
+
+                    <div class="pt-6 border-t border-white/10">
+                        <p class="text-xs uppercase tracking-wider text-slate-400 mb-3 font-semibold" data-i18n="oem_label">Compatible OEM Modalities Sourced:</p>
+                        <div class="flex flex-wrap gap-2.5 text-xs font-bold text-slate-200">
+                            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">GE Healthcare</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">SIEMENS Healthineers</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">PHILIPS</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">CANON / Toshiba</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">SAMSUNG</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">MINDRAY</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Verification Preview Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-200/80">
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-lg bg-sky-50 text-medcyan-600 flex items-center justify-center">
+                                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-sm font-bold text-navy-900" data-i18n="qa_title">NexaMed QA Protocol</h2>
+                                    <p class="text-xs text-slate-500" data-i18n="qa_sub">Zero-Risk Cross-Border Sourcing</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-medcyan-700 text-xs font-bold border border-sky-200" data-i18n="qa_badge">
+                                Verified EU
+                            </span>
+                        </div>
+
+                        <ul class="space-y-4 text-sm">
+                            <li class="flex items-start gap-3">
+                                <div class="mt-0.5 w-5 h-5 rounded-full bg-medcyan-600 text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                </div>
+                                <div>
+                                    <span class="font-semibold text-navy-900 block" data-i18n="qa_item1_title">Exact Part Number (P/N) Matching</span>
+                                    <span class="text-slate-500 text-xs" data-i18n="qa_item1_desc">Revision &amp; system compatibility verified by a Biomedical Engineer holding an MSc in Administration in International Organizations (Poland).</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="mt-0.5 w-5 h-5 rounded-full bg-medcyan-600 text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                </div>
+                                <div>
+                                    <span class="font-semibold text-navy-900 block" data-i18n="qa_item2_title">Live Serial Number Video Before Payment</span>
+                                    <span class="text-slate-500 text-xs" data-i18n="qa_item2_desc">Receive real-time photos &amp; video of the physical part at our EU partner facility.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="mt-0.5 w-5 h-5 rounded-full bg-medcyan-600 text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                </div>
+                                <div>
+                                    <span class="font-semibold text-navy-900 block" data-i18n="qa_item3_title">Tested OEM &amp; Refurbished EU Stock</span>
+                                    <span class="text-slate-500 text-xs" data-i18n="qa_item3_desc">Certified European suppliers with warranty coverage &amp; test reports.</span>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span data-i18n="qa_turnaround_label">Typical EU Quote Turnaround:</span>
+                            <span class="font-bold text-navy-900 bg-slate-100 px-2.5 py-1 rounded-md" data-i18n="qa_turnaround_val">24 – 48 Hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Work With Us (4-Card Grid) -->
+    <section id="why-nexamed" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-medcyan-600 font-bold text-xs uppercase tracking-widest" data-i18n="why_eyebrow">Why Work With Us</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2" data-i18n="why_title">Engineering-Led Trust &amp; Quality Verification</h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base" data-i18n="why_sub">
+                Eliminating cross-border medical procurement risks through hands-on biomedical engineering checks in Poland before your shipment leaves Europe.
+            </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-navy-900 text-medcyan-400 flex items-center justify-center mb-5">
+                    <i data-lucide="award" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-navy-900 mb-2" data-i18n="why1_title">Biomedical Engineering Verification</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="why1_desc">
+                    Led by a Biomedical Engineer holding an MSc in Administration in International Organizations (Poland) with GCC &amp; MENA market experience—ensuring exact Part Number (P/N) matching and system compatibility before you pay.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-medcyan-600 text-white flex items-center justify-center mb-5">
+                    <i data-lucide="camera" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-navy-900 mb-2" data-i18n="why2_title">Live Pre-Shipment Photo &amp; Video Check</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="why2_desc">
+                    Physical inspection &amp; serial number verification at EU partner facilities, with live photos and video sent directly to you prior to payment.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-navy-900 text-medcyan-400 flex items-center justify-center mb-5">
+                    <i data-lucide="building-2" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-navy-900 mb-2" data-i18n="why3_title">Certified EU Suppliers &amp; Refurbishment Centers</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="why3_desc">
+                    Direct access to tested OEM and certified refurbished parts across Poland and the EU, backed by warranty and technical test reports.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-medcyan-600 text-white flex items-center justify-center mb-5">
+                    <i data-lucide="plane" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-navy-900 mb-2" data-i18n="why4_title">Fast &amp; Insured Global Dispatch</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="why4_desc">
+                    DHL / FedEx express air shipping (3–5 business days) with shock-safe packaging directly from the EU to your facility across the GCC &amp; MENA.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Core Specialties Tabs -->
+    <section id="specialties" class="py-16 lg:py-24 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-medcyan-600 font-bold text-xs uppercase tracking-widest" data-i18n="spec_eyebrow">Core Sourcing Scope</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2" data-i18n="spec_title">Medical Imaging Spare Parts</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base" data-i18n="spec_sub">Select a modality below to explore supported systems, OEMs, and critical sub-assemblies.</p>
+            </div>
+
+            <!-- Interactive Tab Buttons -->
+            <div class="flex justify-center mb-10">
+                <div class="inline-flex flex-wrap justify-center gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200" role="tablist">
+                    <button onclick="selectSpecialtyTab('ultrasound')" id="spec-tab-ultrasound" role="tab" aria-selected="true"
+                        class="spec-tab-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-sm transition flex items-center gap-2">
+                        <i data-lucide="activity" class="w-4 h-4 text-medcyan-400"></i>
+                        <span data-i18n="tab_us">Ultrasound System Parts</span>
+                    </button>
+                    <button onclick="selectSpecialtyTab('ct-mri')" id="spec-tab-ct-mri" role="tab" aria-selected="false"
+                        class="spec-tab-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition flex items-center gap-2">
+                        <i data-lucide="cpu" class="w-4 h-4 text-medcyan-600"></i>
+                        <span data-i18n="tab_ct">CT &amp; MRI Spare Parts</span>
+                    </button>
+                    <button onclick="selectSpecialtyTab('xray')" id="spec-tab-xray" role="tab" aria-selected="false"
+                        class="spec-tab-btn px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition flex items-center gap-2">
+                        <i data-lucide="scan" class="w-4 h-4 text-medcyan-600"></i>
+                        <span data-i18n="tab_xr">X-Ray &amp; Mammography Parts</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content Panels -->
+            <div class="max-w-5xl mx-auto">
+                <!-- Tab 1 Panel -->
+                <div id="panel-ultrasound" class="spec-panel bg-[#F8FAFC] rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7 space-y-5">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-medcyan-700 text-xs font-bold">
+                                <span data-i18n="us_badge">Primary Specialty • Fast EU Availability</span>
+                            </div>
+                            <h3 class="text-2xl font-extrabold text-navy-900" data-i18n="us_title">Ultrasound System Components</h3>
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="us_desc">
+                                Sourced from specialized European medical imaging refurbishment centers and OEM stockists—tested for electronic stability, board revision accuracy, and physical integrity.
+                            </p>
+
+                            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-2" data-i18n="key_parts_label">Key Modalities &amp; Parts</h4>
+                                    <ul class="text-xs text-slate-600 space-y-1.5" data-i18n="us_list">
+                                        <li>• Beamformer &amp; Front-End Acquisition Boards</li>
+                                        <li>• Power Supplies &amp; DC-DC Converters</li>
+                                        <li>• Touchscreens, Control Panels &amp; Trackballs</li>
+                                        <li>• System Modules &amp; Connector Assemblies</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-2" data-i18n="oem_brands_label">Supported OEM Brands</h4>
+                                    <div class="flex flex-wrap gap-1.5 text-xs font-semibold text-slate-700">
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">GE (Voluson, Logiq, Vivid)</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">Philips (EPIQ, Affiniti)</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">Siemens (Acuson)</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">Canon / Toshiba</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">Samsung</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">Mindray</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+                            <div>
+                                <h4 class="text-sm font-bold text-navy-900 mb-2" data-i18n="us_qa_title">Board &amp; Module Verification</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed" data-i18n="us_qa_desc">
+                                    Every electronic assembly undergoes connector pin inspection, housing integrity check, and serial label verification prior to shipment.
+                                </p>
+                            </div>
+                            <button onclick="inquireSpecialty('Ultrasound System Parts')"
+                                class="w-full py-3.5 px-5 rounded-xl bg-medcyan-600 hover:bg-medcyan-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                <span data-i18n="inquire_btn">Inquire About These Parts</span>
+                                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2 Panel -->
+                <div id="panel-ct-mri" class="spec-panel hidden bg-[#F8FAFC] rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7 space-y-5">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900/10 text-navy-900 text-xs font-bold">
+                                <span data-i18n="ct_badge">High-Value Imaging Subsystems</span>
+                            </div>
+                            <h3 class="text-2xl font-extrabold text-navy-900" data-i18n="ct_title">CT &amp; MRI Spare Parts</h3>
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="ct_desc">
+                                Rapid European sourcing for critical Computed Tomography and Magnetic Resonance assemblies to minimize hospital scanner downtime across the GCC &amp; MENA.
+                            </p>
+
+                            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-2" data-i18n="key_parts_label2">Key Modalities &amp; Parts</h4>
+                                    <ul class="text-xs text-slate-600 space-y-1.5" data-i18n="ct_list">
+                                        <li>• CT Detector Boards &amp; DAS Modules</li>
+                                        <li>• MRI RF Coils (Head, Spine, Knee, Body)</li>
+                                        <li>• X-Ray Tubes &amp; Heat Exchangers</li>
+                                        <li>• High-Voltage Components &amp; Mechanical Assemblies</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-2" data-i18n="oem_brands_label2">Supported OEM Brands</h4>
+                                    <div class="flex flex-wrap gap-1.5 text-xs font-semibold text-slate-700">
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">Siemens (Somatom, Magnetom)</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">GE (Revolution, Optima, Signa)</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">Philips (Brilliance, Ingenia)</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">Canon / Toshiba (Aquilion)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+                            <div>
+                                <h4 class="text-sm font-bold text-navy-900 mb-2" data-i18n="ct_qa_title">Revision &amp; Tube History Check</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed" data-i18n="ct_qa_desc">
+                                    We verify exact hardware/firmware revisions, scan counts (for X-ray tubes), and physical connector integrity before you authorize payment.
+                                </p>
+                            </div>
+                            <button onclick="inquireSpecialty('CT & MRI Spare Parts')"
+                                class="w-full py-3.5 px-5 rounded-xl bg-medcyan-600 hover:bg-medcyan-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                <span data-i18n="inquire_btn2">Inquire About These Parts</span>
+                                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3 Panel -->
+                <div id="panel-xray" class="spec-panel hidden bg-[#F8FAFC] rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7 space-y-5">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-medcyan-700 text-xs font-bold">
+                                <span data-i18n="xr_badge">Radiography, C-Arm &amp; Women's Health</span>
+                            </div>
+                            <h3 class="text-2xl font-extrabold text-navy-900" data-i18n="xr_title">X-Ray &amp; Mammography Spare Parts</h3>
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="xr_desc">
+                                Tested replacement components for stationary DR/CR radiography rooms, surgical C-Arms, and digital mammography units from verified EU stockists.
+                            </p>
+
+                            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-2" data-i18n="key_parts_label3">Key Modalities &amp; Parts</h4>
+                                    <ul class="text-xs text-slate-600 space-y-1.5" data-i18n="xr_list">
+                                        <li>• Manual &amp; Automatic Collimators</li>
+                                        <li>• High-Frequency Generators &amp; Inverters</li>
+                                        <li>• Flat Panel Detectors (FPD) &amp; Bucky Assemblies</li>
+                                        <li>• High-Tension (HV) Cables &amp; Exposure Switches</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-2" data-i18n="oem_brands_label3">Supported OEM Brands</h4>
+                                    <div class="flex flex-wrap gap-1.5 text-xs font-semibold text-slate-700">
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">Siemens (Ysio, Mammomat)</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">GE (Definium, Senographe, OEC)</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">Philips (DigitalDiagnost)</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-slate-100">Hologic &amp; Shimadzu</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+                            <div>
+                                <h4 class="text-sm font-bold text-navy-900 mb-2" data-i18n="xr_qa_title">Safe Export Packaging</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed" data-i18n="xr_qa_desc">
+                                    Sensitive detectors, collimators, and HV cables are verified for physical integrity and packed in reinforced export crates for air freight.
+                                </p>
+                            </div>
+                            <button onclick="inquireSpecialty('X-Ray & Mammography Parts')"
+                                class="w-full py-3.5 px-5 rounded-xl bg-medcyan-600 hover:bg-medcyan-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                <span data-i18n="inquire_btn3">Inquire About These Parts</span>
+                                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works (3-Step Visual Process) -->
+    <section id="how-it-works" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-medcyan-600 font-bold text-xs uppercase tracking-widest" data-i18n="how_eyebrow">Transparent B2B Workflow</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2" data-i18n="how_title">How It Works in 3 Simple Steps</h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base" data-i18n="how_sub">
+                Built to give biomedical service teams and hospital buyers complete certainty before any international wire transfer.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm relative">
+                <div class="w-12 h-12 rounded-2xl bg-navy-900 text-white font-extrabold text-lg flex items-center justify-center mb-6 shadow-md">
+                    01
+                </div>
+                <h3 class="text-xl font-bold text-navy-900 mb-3" data-i18n="step1_title">Submit Part Number</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step1_desc">
+                    Send us the system brand, model, and Part Number (P/N) if available—or share a photo of the part label or description—via our RFQ form or direct WhatsApp.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-8 border-2 border-medcyan-600 shadow-md relative">
+                <div class="w-12 h-12 rounded-2xl bg-medcyan-600 text-white font-extrabold text-lg flex items-center justify-center mb-6 shadow-md">
+                    02
+                </div>
+                <h3 class="text-xl font-bold text-navy-900 mb-3" data-i18n="step2_title">Quote &amp; Live Verification</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step2_desc">
+                    Receive a competitive EU quote within 24–48 hours, followed by live video &amp; photo verification of the actual part and serial number before payment.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm relative">
+                <div class="w-12 h-12 rounded-2xl bg-navy-900 text-white font-extrabold text-lg flex items-center justify-center mb-6 shadow-md">
+                    03
+                </div>
+                <h3 class="text-xl font-bold text-navy-900 mb-3" data-i18n="step3_title">Express EU Dispatch</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step3_desc">
+                    Once confirmed, your component is securely anti-static &amp; shock-packed and dispatched via insured DHL / FedEx with full tracking.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About — Engineering Trust Section + Arabic Summary Card -->
+    <section id="about" class="py-16 lg:py-24 bg-navy-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Profile & Credentials -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-medcyan-500/20 border border-medcyan-400/30 text-medcyan-400 text-xs font-semibold">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="about_badge">Based in Wrocław, Poland (EU) • Serving GCC &amp; MENA</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight" data-i18n="about_title">
+                        Bridging European Medical Supply with Middle East &amp; North Africa Healthcare
+                    </h2>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="about_p1">
+                        Founded by <strong class="text-white">Eng. Asmaa Hijazi — Biomedical Engineer &amp; MSc in Administration in International Organizations (Poland)</strong>, and headquartered in <strong class="text-white">Wrocław, Poland (EU)</strong>, <strong class="text-medcyan-400">NexaMed</strong> combines direct European supply-chain access with deep clinical, technical, and international procurement expertise for healthcare maintenance providers across the Arab region (GCC &amp; MENA).
+                    </p>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="about_p2">
+                        Every part request is reviewed directly by a qualified biomedical engineer—bridging technical communication between European imaging suppliers and GCC &amp; MENA maintenance teams to eliminate compatibility errors and procurement delays.
+                    </p>
+
+                    <div class="grid sm:grid-cols-3 gap-4 pt-3">
+                        <div class="bg-navy-950/60 border border-white/10 rounded-xl p-4">
+                            <div class="text-medcyan-400 font-extrabold text-lg">B.Eng &amp; MSc</div>
+                            <div class="text-xs text-slate-300 mt-1" data-i18n="stat1">Biomedical Eng. &amp; Int. Organizations Admin (PL)</div>
+                        </div>
+                        <div class="bg-navy-950/60 border border-white/10 rounded-xl p-4">
+                            <div class="text-medcyan-400 font-extrabold text-lg">EU ↔ MENA</div>
+                            <div class="text-xs text-slate-300 mt-1" data-i18n="stat2">Bilingual Technical Bridge</div>
+                        </div>
+                        <div class="bg-navy-950/60 border border-white/10 rounded-xl p-4">
+                            <div class="text-medcyan-400 font-extrabold text-lg">100%</div>
+                            <div class="text-xs text-slate-300 mt-1" data-i18n="stat3">Serial &amp; Video Pre-Check</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Arabic Trust Summary Card (RTL) -->
+                <div id="arabic-summary" class="lg:col-span-5">
+                    <div dir="rtl" class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl border-t-4 border-medcyan-500 font-arabic">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-sky-50 text-medcyan-700 text-xs font-bold">
+                                NexaMed • شريكك الهندسي في أوروبا
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">فروتسواف، بولندا (EU)</span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-navy-900 mb-3 leading-snug">
+                            تأمين وفحص قطع غيار أجهزة الأشعة من أوروبا إلى الخليج والمنطقة العربية (GCC &amp; MENA)
+                        </h3>
+
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            بإشراف <strong class="text-navy-900">م. أسماء حجازي — مهندسة طبية وماجستير في إدارة المنظمات الدولية (بولندا)</strong> ومقرنا في فروتسواف، نربط مزودي الصيانة الطبية والمستشفيات في الخليج والمنطقة العربية (<span dir="ltr" class="font-sans font-semibold">GCC &amp; MENA</span>) مباشرة بمراكز التجديد والموردين المعتمدين في الاتحاد الأوروبي لتوفير قطع غيار <span dir="ltr" class="font-sans font-semibold">CT, MRI, X-Ray, Ultrasound</span> بأعلى معايير الدقة والموثوقية.
+                        </p>
+
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-medcyan-600 text-white flex items-center justify-center text-xs shrink-0">✓</span>
+                                <span>مطابقة رقم القطعة (<span dir="ltr" class="font-sans">Part Number</span>) والتوافقية الفنية بدقة.</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-medcyan-600 text-white flex items-center justify-center text-xs shrink-0">✓</span>
+                                <span><strong>التحقق من سلامة القطعة ومطابقتها للمواصفات والرقم التسلسلي</strong> قبل الشحن.</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-medcyan-600 text-white flex items-center justify-center text-xs shrink-0">✓</span>
+                                <span>شحن جوي سريع ومؤمّن عبر <span dir="ltr" class="font-sans">DHL / FedEx</span> خلال ٣–٥ أيام عمل.</span>
+                            </li>
+                        </ul>
+
+                        <a href="#rfq-form" class="block w-full text-center py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition">
+                            اطلب تسعيرة قطعة غيار الآن
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Quick Part Quote (RFQ) Form Section -->
+    <section id="rfq-form" class="py-16 lg:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+            <div class="bg-navy-900 text-white px-6 sm:px-10 py-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-medcyan-400 text-xs font-bold uppercase tracking-wider" data-i18n="rfq_eyebrow">NexaMed EU Sourcing Desk</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1" data-i18n="rfq_title">Request a Part Quote (RFQ)</h2>
+                        <p class="text-slate-300 text-sm mt-1" data-i18n="rfq_sub">Submit your Part Number for European stock verification, pricing &amp; lead time.</p>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-xs">
+                        <span class="block text-slate-300" data-i18n="rfq_turnaround_lbl">Quote Turnaround</span>
+                        <span class="font-bold text-medcyan-400 text-sm" data-i18n="rfq_turnaround_val">24 – 48 Hours</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="quoteForm" onsubmit="handleQuoteSubmit(event)" class="p-6 sm:p-10 space-y-6">
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="lbl_name">
+                            Name &amp; Company *
+                        </label>
+                        <input type="text" id="fullName" required placeholder="e.g., Eng. Tariq / Al-Noor Biomed"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-medcyan-600 focus:border-transparent transition">
+                    </div>
+
+                    <div>
+                        <label for="country" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="lbl_country">
+                            Country *
+                        </label>
+                        <select id="country" required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-medcyan-600 focus:border-transparent transition">
+                            <option value="UAE">United Arab Emirates (UAE)</option>
+                            <option value="Saudi Arabia">Saudi Arabia (KSA)</option>
+                            <option value="Qatar">Qatar</option>
+                            <option value="Kuwait">Kuwait</option>
+                            <option value="Oman">Oman</option>
+                            <option value="Bahrain">Bahrain</option>
+                            <option value="Jordan / Egypt / MENA">Jordan / Egypt / Wider MENA</option>
+                            <option value="Other">Other (EU / Global)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="contactInfo" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="lbl_contact">
+                            WhatsApp / Email *
+                        </label>
+                        <input type="text" id="contactInfo" required placeholder="+971 50 XXX XXXX or buyer@company.com"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-medcyan-600 focus:border-transparent transition">
+                    </div>
+
+                    <div>
+                        <label for="systemModel" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="lbl_system">
+                            System Brand &amp; Model *
+                        </label>
+                        <input type="text" id="systemModel" required placeholder="e.g., GE Voluson E8 / Siemens Somatom"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-medcyan-600 focus:border-transparent transition">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="partNumber" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="lbl_pn">
+                            Part Number (P/N) (Optional if unavailable)
+                        </label>
+                        <input type="text" id="partNumber" placeholder="e.g., 5394902-2 or leave blank / send label via WhatsApp"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-medcyan-600 focus:border-transparent transition">
+                    </div>
+
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="lbl_cond">
+                            Preferred Condition *
+                        </span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="condition" value="New" class="peer sr-only">
+                                <div class="text-center py-3 px-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 peer-checked:bg-navy-900 peer-checked:text-white peer-checked:border-navy-900 transition" data-i18n="cond_new">
+                                    New
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="condition" value="Refurbished / Tested" checked class="peer sr-only">
+                                <div class="text-center py-3 px-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 peer-checked:bg-navy-900 peer-checked:text-white peer-checked:border-navy-900 transition" data-i18n="cond_refurb">
+                                    Refurbished / Tested
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="condition" value="Any Available" class="peer sr-only">
+                                <div class="text-center py-3 px-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 peer-checked:bg-navy-900 peer-checked:text-white peer-checked:border-navy-900 transition" data-i18n="cond_any">
+                                    Any Available
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="notes" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="lbl_notes">
+                        Notes / Label Details
+                    </label>
+                    <textarea id="notes" rows="3" placeholder="Include serial revision, system software version, urgency, or mention if you have a part label photo ready for WhatsApp..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-medcyan-600 focus:border-transparent transition"></textarea>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-4 px-6 rounded-xl bg-medcyan-600 hover:bg-medcyan-700 text-white font-bold text-base shadow-lg shadow-medcyan-600/20 flex items-center justify-center gap-2 transition">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        <span data-i18n="btn_submit">Generate RFQ Ticket &amp; Request Quote</span>
+                    </button>
+                    <p class="text-center text-xs text-slate-500 mt-3" data-i18n="rfq_footer_note">
+                        Direct B2B engineering verification from Wrocław, Poland (EU) • info@nexamed.eu
+                    </p>
+                </div>
+            </form>
+
+            <!-- Interactive Submission Confirmation State -->
+            <div id="quoteConfirmation" class="hidden p-8 sm:p-10 bg-[#F8FAFC] border-t border-slate-200">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-sky-200 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-full bg-sky-100 text-medcyan-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-medcyan-600" data-i18n="conf_badge">NexaMed RFQ Ticket Generated</span>
+                            <h3 class="text-xl font-extrabold text-navy-900"><span data-i18n="conf_ref">Reference ID:</span> <span id="ticketId" class="font-mono text-medcyan-700"></span></h3>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-slate-600 mb-5" data-i18n="conf_desc">
+                        Your sourcing request is ready for our engineering verification desk in Wrocław, Poland. Copy the formatted summary below to send directly via WhatsApp (+48 516348719) or Email (info@nexamed.eu):
+                    </p>
+
+                    <div id="rfqSummaryBox" dir="ltr" class="bg-navy-950 text-slate-100 rounded-xl p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap mb-5 border border-navy-800"></div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button type="button" onclick="copyRfqSummary()" id="copyBtn" class="flex-1 py-3.5 px-4 rounded-xl bg-medcyan-600 hover:bg-medcyan-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span id="copyBtnText" data-i18n="btn_copy">Copy RFQ Summary for WhatsApp/Email</span>
+                        </button>
+                        <button type="button" onclick="resetQuoteForm()" class="py-3.5 px-4 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold transition" data-i18n="btn_reset">
+                            Submit Another Part
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Direct Contact -->
+    <footer class="bg-navy-950 text-slate-300 border-t border-navy-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-3 gap-8 items-start">
+                <div>
+                    <div class="flex items-center gap-2.5 text-white font-extrabold text-xl">
+                        <span class="w-3 h-3 rounded-full bg-medcyan-500"></span>
+                        <span>Nexa<span class="text-medcyan-400">Med</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-3 leading-relaxed max-w-sm" data-i18n="footer_desc">
+                        NexaMed | Wrocław, Poland (European Union). B2B European medical imaging spare parts sourced, audited, and visually verified in Europe for healthcare maintenance providers across the Arab region (GCC &amp; MENA).
+                    </p>
+                </div>
+
+                <div class="space-y-2.5 text-sm">
+                    <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-3" data-i18n="footer_contact_title">Direct EU Sourcing Desk</h4>
+                    <div class="flex items-center gap-2.5 text-slate-300 text-xs">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-medcyan-400 shrink-0"></i>
+                        <span>NexaMed | Wrocław, Poland (European Union)</span>
+                    </div>
+                    <div class="flex items-start gap-2.5 text-slate-300 text-xs">
+                        <i data-lucide="mail" class="w-4 h-4 text-medcyan-400 shrink-0 mt-0.5"></i>
+                        <div class="flex flex-col space-y-1">
+                            <a href="mailto:info@nexamed.eu" class="hover:text-medcyan-400 transition">info@nexamed.eu</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-slate-300 text-xs">
+                        <i data-lucide="phone" class="w-4 h-4 text-medcyan-400 shrink-0"></i>
+                        <span>WhatsApp Direct: +48 516348719</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2 text-xs">
+                    <h4 class="text-white font-bold uppercase tracking-wider mb-3" data-i18n="footer_nav_title">Navigation</h4>
+                    <div class="flex flex-col space-y-2 text-slate-400">
+                        <a href="#why-nexamed" class="hover:text-medcyan-400 transition" data-i18n="f_nav_why">Why NexaMed (QA Protocol)</a>
+                        <a href="#specialties" class="hover:text-medcyan-400 transition" data-i18n="f_nav_spec">Ultrasound, CT, MRI &amp; X-Ray Parts</a>
+                        <a href="#how-it-works" class="hover:text-medcyan-400 transition" data-i18n="f_nav_how">3-Step Verification Process</a>
+                        <a href="#about" class="hover:text-medcyan-400 transition">Eng. Asmaa Hijazi (Biomed Eng. &amp; MSc, Poland)</a>
+                        <a href="#rfq-form" class="hover:text-medcyan-400 transition" data-i18n="f_nav_rfq">Request a Part Quote (RFQ)</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-navy-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+                <p>&copy; 2026 NexaMed • Wrocław, Poland (European Union). All rights reserved.</p>
+                <p>info@nexamed.eu • +48 516348719</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Quick-Inquiry Button -->
+    <a href="#rfq-form" onclick="triggerWhatsAppNotice(event)"
+       class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3.5 rounded-full shadow-xl shadow-navy-950/30 transition transform hover:scale-105"
+       aria-label="WhatsApp Direct Quick Inquiry">
+        <i data-lucide="message-circle" class="w-5 h-5 fill-white"></i>
+        <span class="text-xs font-bold hidden sm:inline">WhatsApp Direct</span>
+    </a>
+
+    <!-- Non-intrusive Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-20 right-5 z-50 hidden max-w-xs bg-navy-900 text-white text-xs p-4 rounded-xl shadow-2xl border border-medcyan-500/50">
+        <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle" class="w-4 h-4 text-medcyan-400 shrink-0 mt-0.5"></i>
+            <p id="toastMessage" class="leading-relaxed"></p>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const translations = {
+            en: {
+                lang_code: "EN",
+                top_banner_left: "EU Medical Sourcing Hub • Wrocław, Poland (European Union)",
+                top_banner_right: "Direct B2B Dispatch to GCC & MENA (3–5 Business Days via DHL / FedEx)",
+                brand_sub: "Wrocław, Poland (EU)",
+                nav_why: "Why NexaMed",
+                nav_specialties: "Specialties",
+                nav_how: "How It Works",
+                nav_about: "About",
+                nav_cta: "Request a Part Quote",
+                badge_eng: "Biomedical Engineer • MSc in Administration in International Organizations (Poland)",
+                badge_video: "Live Pre-Shipment Video Check",
+                badge_shipping: "DHL/FedEx 3-5 Day Air Express",
+                hero_title_main: "European Medical Imaging Spare Parts",
+                hero_title_accent: "Sourced & Verified in Poland",
+                hero_desc: "Direct B2B sourcing and pre-shipment technical verification of CT, MRI, X-Ray, and Ultrasound imaging spare parts from certified EU suppliers and refurbishment centers to healthcare facilities & maintenance providers across the Arab region (GCC & MENA).",
+                hero_cta_primary: "Request a Part Quote",
+                hero_cta_secondary: "How Verification Works",
+                oem_label: "Compatible OEM Modalities Sourced:",
+                qa_title: "NexaMed QA Protocol",
+                qa_sub: "Zero-Risk Cross-Border Sourcing",
+                qa_badge: "Verified EU",
+                qa_item1_title: "Exact Part Number (P/N) Matching",
+                qa_item1_desc: "Revision & system compatibility verified by a Biomedical Engineer holding an MSc in Administration in International Organizations (Poland).",
+                qa_item2_title: "Live Serial Number Video Before Payment",
+                qa_item2_desc: "Receive real-time photos & video of the physical part at our EU partner facility.",
+                qa_item3_title: "Tested OEM & Refurbished EU Stock",
+                qa_item3_desc: "Certified European suppliers with warranty coverage & test reports.",
+                qa_turnaround_label: "Typical EU Quote Turnaround:",
+                qa_turnaround_val: "24 – 48 Hours",
+                why_eyebrow: "Why Work With Us",
+                why_title: "Engineering-Led Trust & Quality Verification",
+                why_sub: "Eliminating cross-border medical procurement risks through hands-on biomedical engineering checks in Poland before your shipment leaves Europe.",
+                why1_title: "Biomedical Engineering Verification",
+                why1_desc: "Led by a Biomedical Engineer with an MSc in Administration in International Organizations (Poland) and GCC & MENA market experience—ensuring exact Part Number (P/N) matching before you pay.",
+                why2_title: "Live Pre-Shipment Photo & Video Check",
+                why2_desc: "Physical inspection & serial number verification at EU partner facilities, with live photos and video sent directly to you prior to payment.",
+                why3_title: "Certified EU Suppliers & Refurbishment Centers",
+                why3_desc: "Direct access to tested OEM and certified refurbished parts across Poland and the EU, backed by warranty and technical test reports.",
+                why4_title: "Fast & Insured Global Dispatch",
+                why4_desc: "DHL / FedEx express air shipping (3–5 business days) with shock-safe packaging directly from the EU to your facility across the GCC & MENA.",
+                spec_eyebrow: "Core Sourcing Scope",
+                spec_title: "Medical Imaging Spare Parts",
+                spec_sub: "Select a modality below to explore supported systems, OEMs, and critical sub-assemblies.",
+                tab_us: "Ultrasound System Parts",
+                tab_ct: "CT & MRI Spare Parts",
+                tab_xr: "X-Ray & Mammography Parts",
+                how_eyebrow: "Transparent B2B Workflow",
+                how_title: "How It Works in 3 Simple Steps",
+                how_sub: "Built to give biomedical service teams and hospital buyers complete certainty before any international wire transfer.",
+                step1_title: "Submit Part Number",
+                step1_desc: "Send us the system brand, model, and Part Number (P/N) if available—or share a photo of the part label or description—via our RFQ form or direct WhatsApp.",
+                step2_title: "Quote & Live Verification",
+                step2_desc: "Receive a competitive EU quote within 24–48 hours, followed by live video & photo verification of the actual part and serial number before payment.",
+                step3_title: "Express EU Dispatch",
+                step3_desc: "Once confirmed, your component is securely anti-static & shock-packed and dispatched via insured DHL / FedEx with full tracking.",
+                about_badge: "Based in Wrocław, Poland (EU) • Serving GCC & MENA",
+                about_title: "Bridging European Medical Supply with Middle East & North Africa Healthcare",
+                stat1: "Biomedical Eng. & Int. Org. Admin (Poland)",
+                stat2: "Bilingual Technical Bridge",
+                stat3: "Serial & Video Pre-Check",
+                rfq_eyebrow: "NexaMed EU Sourcing Desk",
+                rfq_title: "Request a Part Quote (RFQ)",
+                rfq_sub: "Submit your Part Number for European stock verification, pricing & lead time.",
+                rfq_turnaround_lbl: "Quote Turnaround",
+                rfq_turnaround_val: "24 – 48 Hours",
+                lbl_name: "Name & Company *",
+                lbl_country: "Country *",
+                lbl_contact: "WhatsApp / Email *",
+                lbl_system: "System Brand & Model *",
+                lbl_pn: "Part Number (P/N) (Optional if unavailable)",
+                lbl_cond: "Preferred Condition *",
+                cond_new: "New",
+                cond_refurb: "Refurbished / Tested",
+                cond_any: "Any Available",
+                lbl_notes: "Notes / Label Details",
+                btn_submit: "Generate RFQ Ticket & Request Quote",
+                btn_copy: "Copy RFQ Summary for WhatsApp/Email",
+                btn_reset: "Submit Another Part"
+            },
+            ar: {
+                lang_code: "عربي",
+                top_banner_left: "مركز التوريد الطبي الأوروبي • فروتسواف، بولندا (الاتحاد الأوروبي)",
+                top_banner_right: "شحن B2B مباشر إلى الخليج والمنطقة العربية (٣–٥ أيام عمل عبر DHL / FedEx)",
+                brand_sub: "فروتسواف، بولندا (EU)",
+                nav_why: "لماذا NexaMed",
+                nav_specialties: "التخصصات",
+                nav_how: "آلية العمل",
+                nav_about: "من نحن",
+                nav_cta: "اطلب تسعيرة قطعة",
+                badge_eng: "م. أسماء حجازي • هندسة طبية وماجستير إدارة منظمات دولية (بولندا)",
+                badge_video: "مراجعة فنية وضمان جودة قبل الشحن",
+                badge_shipping: "شحن جوي سريع ٣–٥ أيام",
+                hero_title_main: "قطع غيار أجهزة التصوير الطبي الأوروبية",
+                hero_title_accent: "تُؤمَّن وتُفحص في بولندا",
+                hero_desc: "توريد مباشر وفحص فني قبل الشحن لقطع غيار أجهزة CT و MRI والأشعة السينية والسونار من الموردين المعتمدين ومراكز التجديد في الاتحاد الأوروبي إلى المستشفيات ومزودي الصيانة الطبية في الخليج والمنطقة العربية (GCC & MENA).",
+                hero_cta_primary: "اطلب تسعيرة قطعة غيار",
+                hero_cta_secondary: "كيف يتم الفحص والتحقق",
+                oem_label: "الشركات المصنّعة المدعومة:",
+                qa_title: "بروتوكول الجودة NexaMed",
+                qa_sub: "توريد دولي بدون مخاطر",
+                qa_badge: "معتمد أوروبياً",
+                qa_item1_title: "مطابقة دقيقة لرقم القطعة (P/N)",
+                qa_item1_desc: "مراجعة الإصدار والتوافقية الفنية بإشراف مهندسة طبية حاصلة على ماجستير في إدارة المنظمات الدولية (بولندا).",
+                qa_item2_title: "فيديو حي للرقم التسلسلي قبل الدفع",
+                qa_item2_desc: "نرسل لك صوراً وفيديو مباشراً للقطعة الفعلية داخل منشأة الشريك الأوروبي.",
+                qa_item3_title: "مخزون أوروبي أصلي ومجدّد ومفحوص",
+                qa_item3_desc: "موردون معتمدون في أوروبا مع ضمان وتقارير فحص فني.",
+                qa_turnaround_label: "مدة إرسال العرض السعري:",
+                qa_turnaround_val: "٢٤ – ٤٨ ساعة",
+                why_eyebrow: "لماذا تعمل معنا",
+                why_title: "موثوقية هندسية وفحص جودة قبل الشحن",
+                why_sub: "نُلغي مخاطر الاستيراد الطبي عبر الفحص الهندسي المباشر في بولندا قبل مغادرة الشحنة من أوروبا.",
+                why1_title: "تدقيق هندسي طبي متخصص",
+                why1_desc: "بإشراف م. أسماء حجازي (هندسة طبية – ماجستير إدارة المنظمات الدولية / بولندا) مع خبرة في أسواق الخليج والمنطقة العربية لضمان مطابقة رقم القطعة.",
+                why2_title: "مراجعة فنية وضمان جودة قبل الشحن",
+                why2_desc: "التحقق من سلامة القطعة ومطابقتها للمواصفات والرقم التسلسلي قبل الشحن.",
+                why3_title: "موردون ومراكز تجديد أوروبية معتمدة",
+                why3_desc: "وصول مباشر إلى قطع أصلية ومجددة مفحوصة في بولندا والاتحاد الأوروبي مشمولة بالضمان.",
+                why4_title: "شحن جوي سريع ومؤمّن",
+                why4_desc: "توصيل سريع خلال ٣–٥ أيام عمل عبر DHL / FedEx بتغليف آمن ضد الصدمات إلى منشأتك في الخليج والمنطقة العربية.",
+                spec_eyebrow: "نطاق التوريد الأساسي",
+                spec_title: "قطع غيار أجهزة التصوير الطبي",
+                spec_sub: "اختر التخصص أدناه لاستعراض الأنظمة والقطع والشركات المصنعة المدعومة.",
+                tab_us: "قطع أنظمة السونار",
+                tab_ct: "قطع غيار CT و MRI",
+                tab_xr: "قطع الأشعة والماموجرام",
+                how_eyebrow: "خطوات عمل واضحة",
+                how_title: "كيف نعمل في ٣ خطوات بسيطة",
+                how_sub: "مصممة لمنح فرق الصيانة الطبية وإدارات المشتريات يقيناً كاملاً قبل أي تحويل دولي.",
+                step1_title: "أرسل رقم القطعة",
+                step1_desc: "شاركنا اسم الشركة والموديل ورقم القطعة (P/N) إن وُجد—أو وصف القطعة أو صورة الملصق—عبر النموذج أو واتساب مباشرة.",
+                step2_title: "التسعير وتأكيد المواصفات",
+                step2_desc: "تصلك التسعيرة الأوروبية خلال ٢٤–٤٨ ساعة مع التحقق من سلامة القطعة ومطابقتها للمواصفات والرقم التسلسلي.",
+                step3_title: "الشحن السريع من أوروبا",
+                step3_desc: "بعد تأكيدك، تُغلف القطعة بمعايير الحماية من الصدمات والكهرباء الساكنة وتُشحن عبر DHL / FedEx.",
+                about_badge: "مقرنا في فروتسواف، بولندا (EU) • نخدم الخليج والمنطقة العربية",
+                about_title: "جسر هندسي يربط التوريد الطبي الأوروبي بالرعاية الصحية في الخليج والمنطقة العربية",
+                stat1: "هندسة طبية وماجستير إدارة منظمات دولية (بولندا)",
+                stat2: "تواصل فني ثنائي اللغة",
+                stat3: "مطابقة فنية ورقم تسلسلي موثّق",
+                rfq_eyebrow: "مكتب التوريد الأوروبي NexaMed",
+                rfq_title: "اطلب تسعيرة قطعة غيار (RFQ)",
+                rfq_sub: "أدخل رقم القطعة للتحقق من التوفر في أوروبا والسعر ومدة التسليم.",
+                rfq_turnaround_lbl: "سرعة الرد",
+                rfq_turnaround_val: "٢٤ – ٤٨ ساعة",
+                lbl_name: "الاسم والشركة *",
+                lbl_country: "الدولة *",
+                lbl_contact: "واتساب / البريد الإلكتروني *",
+                lbl_system: "الشركة المصنعة وموديل الجهاز *",
+                lbl_pn: "رقم القطعة (P/N) (اختياري إذا غير متوفر)",
+                lbl_cond: "الحالة المطلوبة *",
+                cond_new: "جديد",
+                cond_refurb: "مجدّد / مفحوص",
+                cond_any: "أي خيار متاح",
+                lbl_notes: "ملاحظات / تفاصيل الملصق",
+                btn_submit: "إنشاء تذكرة RFQ وطلب التسعيرة",
+                btn_copy: "نسخ ملخص الطلب لإرساله عبر واتساب أو الإيميل",
+                btn_reset: "إرسال طلب قطعة أخرى"
+            },
+            pl: {
+                lang_code: "PL",
+                top_banner_left: "Europejskie Centrum Zaopatrzenia Medycznego • Wrocław, Polska (UE)",
+                top_banner_right: "Bezpośrednia wysyłka B2B do krajów GCC i MENA (3–5 dni roboczych DHL / FedEx)",
+                brand_sub: "Wrocław, Polska (UE)",
+                nav_why: "Dlaczego NexaMed",
+                nav_specialties: "Specjalizacje",
+                nav_how: "Jak to działa",
+                nav_about: "O nas",
+                nav_cta: "Zapytaj o część",
+                badge_eng: "Inż. Biomedyczny • Mgr Administracji Org. Międzynarodowych (Polska)",
+                badge_video: "Weryfikacja wideo na żywo przed płatnością",
+                badge_shipping: "Ekspres lotniczy DHL/FedEx 3–5 dni",
+                hero_title_main: "Europejskie części zamienne do obrazowania medycznego",
+                hero_title_accent: "Pozyskiwane i weryfikowane w Polsce",
+                hero_desc: "Bezpośrednie zaopatrzenie B2B oraz weryfikacja techniczna przed wysyłką części do tomografii (CT), rezonansu (MRI), RTG i ultrasonografii od certyfikowanych dostawców z UE dla placówek medycznych i serwisów w regionie GCC i MENA.",
+                hero_cta_primary: "Poproś o wycenę części",
+                hero_cta_secondary: "Jak działa weryfikacja",
+                oem_label: "Obsługiwani producenci OEM:",
+                qa_title: "Protokół Jakości NexaMed",
+                qa_sub: "Bezpieczne zakupy transgraniczne",
+                qa_badge: "Zweryfikowano w UE",
+                qa_item1_title: "Dokładne dopasowanie numeru części (P/N)",
+                qa_item1_desc: "Rewizja i kompatybilność weryfikowana przez inżyniera biomedycznego z tytułem magistra Administracji w Organizacjach Międzynarodowych (Polska).",
+                qa_item2_title: "Wideo numeru seryjnego na żywo przed płatnością",
+                qa_item2_desc: "Zdjęcia i nagranie wideo fizycznej części w europejskim magazynie partnerskim.",
+                qa_item3_title: "Przetestowane części OEM i odnawiane z UE",
+                qa_item3_desc: "Certyfikowani dostawcy europejscy z gwarancją i raportami z testów.",
+                qa_turnaround_label: "Standardowy czas wyceny z UE:",
+                qa_turnaround_val: "24 – 48 godzin",
+                why_eyebrow: "Dlaczego warto z nami współpracować",
+                why_title: "Inżynierska weryfikacja jakości i zaufanie",
+                why_sub: "Eliminujemy ryzyko międzynarodowych zakupów medycznych dzięki kontroli inżynieryjnej w Polsce przed wysyłką z Europy.",
+                why1_title: "Weryfikacja inżynierii biomedycznej",
+                why1_desc: "Prowadzona przez inżyniera biomedycznego z tytułem magistra Administracji w Organizacjach Międzynarodowych (Polska) oraz doświadczeniem na rynkach GCC i MENA.",
+                why2_title: "Zdjęcia i wideo na żywo przed wysyłką",
+                why2_desc: "Fizyczna inspekcja i weryfikacja numeru seryjnego u partnerów w UE z materiałem wideo wysyłanym przed płatnością.",
+                why3_title: "Certyfikowani dostawcy i centra refabrykacji w UE",
+                why3_desc: "Bezpośredni dostęp do przetestowanych części OEM i odnawianych w Polsce oraz UE z gwarancją.",
+                why4_title: "Szybka i ubezpieczona wysyłka międzynarodowa",
+                why4_desc: "Ekspres lotniczy DHL / FedEx (3–5 dni roboczych) w bezpiecznym opakowaniu prosto z UE do krajów GCC i MENA.",
+                spec_eyebrow: "Zakres zaopatrzenia",
+                spec_title: "Części zamienne do obrazowania medycznego",
+                spec_sub: "Wybierz modalność poniżej, aby sprawdzić obsługiwane systemy, marki OEM i podzespoły.",
+                tab_us: "Części do systemów USG",
+                tab_ct: "Części zamienne CT i MRI",
+                tab_xr: "Części RTG i Mammografii",
+                how_eyebrow: "Przejrzysty proces B2B",
+                how_title: "Jak to działa w 3 prostych krokach",
+                how_sub: "Pełna pewność dla zespołów serwisowych i działów zakupów przed wykonaniem przelewu międzynarodowego.",
+                step1_title: "Prześlij numer części",
+                step1_desc: "Podaj markę, model aparatu oraz numer części (P/N) jeśli jest znany—lub opis części / zdjęcie tabliczki—przez formularz lub WhatsApp.",
+                step2_title: "Wycena i weryfikacja wideo",
+                step2_desc: "Otrzymaj ofertę z UE w ciągu 24–48 godzin, a następnie zdjęcia i wideo rzeczywistej części oraz numeru seryjnego przed płatnością.",
+                step3_title: "Ekspresowa wysyłka z UE",
+                step3_desc: "Po potwierdzeniu część jest bezpiecznie pakowana antystatycznie i wysyłana ubezpieczonym kurierem DHL / FedEx.",
+                about_badge: "Siedziba we Wrocławiu, Polska (UE) • Obsługa GCC i MENA",
+                about_title: "Łączymy europejski rynek medyczny z ochroną zdrowia na Bliskim Wschodzie i w Afryce Północnej",
+                stat1: "Inż. Biomedyczna i Mgr Adm. Org. Międzynarodowych (PL)",
+                stat2: "Dwujęzyczne wsparcie techniczne",
+                stat3: "Kontrola wideo i numeru seryjnego",
+                rfq_eyebrow: "Dział Wycen UE NexaMed",
+                rfq_title: "Zapytanie ofertowe o część (RFQ)",
+                rfq_sub: "Podaj numer części (P/N), aby sprawdzić dostępność w Europie, cenę i czas dostawy.",
+                rfq_turnaround_lbl: "Czas wyceny",
+                rfq_turnaround_val: "24 – 48 godzin",
+                lbl_name: "Imię, nazwisko i firma *",
+                lbl_country: "Kraj *",
+                lbl_contact: "WhatsApp / E-mail *",
+                lbl_system: "Marka i model aparatu *",
+                lbl_pn: "Numer części (P/N) (Opcjonalnie, jeśli brak)",
+                lbl_cond: "Preferowany stan *",
+                cond_new: "Nowa",
+                cond_refurb: "Odnawiana / Testowana",
+                cond_any: "Dowolna dostępna",
+                lbl_notes: "Uwagi / szczegóły z etykiety",
+                btn_submit: "Wygeneruj zgłoszenie RFQ i poproś o wycenę",
+                btn_copy: "Kopiuj podsumowanie RFQ (WhatsApp/E-mail)",
+                btn_reset: "Wyślij zapytanie o kolejną część"
+            }
+        };
+
+        function toggleLangDropdown(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('langDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', function(event) {
+            const wrapper = document.getElementById('langSwitcherWrapper');
+            const dropdown = document.getElementById('langDropdown');
+            if (wrapper && dropdown && !wrapper.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        function setLanguage(lang) {
+            const dict = translations[lang] || translations.en;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+            if (lang === 'ar') {
+                document.body.classList.add('font-arabic');
+            } else {
+                document.body.classList.remove('font-arabic');
+            }
+
+            document.getElementById('currentLangLabel').textContent = dict.lang_code;
+            document.getElementById('langDropdown').classList.add('hidden');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            try {
+                localStorage.setItem('nexamed_lang', lang);
+            } catch (e) {}
+        }
+
+        // Restore saved language preference if available
+        (function initSavedLanguage() {
+            try {
+                const saved = localStorage.getItem('nexamed_lang');
+                if (saved && translations[saved]) {
+                    setLanguage(saved);
+                }
+            } catch (e) {}
+        })();
+
+        function selectSpecialtyTab(tabKey) {
+            const buttons = document.querySelectorAll('.spec-tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm', 'font-bold');
+                btn.classList.add('text-slate-600', 'font-semibold');
+                btn.setAttribute('aria-selected', 'false');
+            });
+
+            const activeBtn = document.getElementById('spec-tab-' + tabKey);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-navy-900', 'text-white', 'shadow-sm', 'font-bold');
+                activeBtn.classList.remove('text-slate-600', 'font-semibold');
+                activeBtn.setAttribute('aria-selected', 'true');
+            }
+
+            const panels = document.querySelectorAll('.spec-panel');
+            panels.forEach(panel => panel.classList.add('hidden'));
+
+            const activePanel = document.getElementById('panel-' + tabKey);
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+            }
+        }
+
+        function inquireSpecialty(modalityLabel) {
+            const notesField = document.getElementById('notes');
+            notesField.value = `Modality Category: ${modalityLabel} — `;
+            document.getElementById('rfq-form').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('systemModel').focus();
+            }, 500);
+        }
+
+        function handleQuoteSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('fullName').value.trim();
+            const country = document.getElementById('country').value;
+            const contact = document.getElementById('contactInfo').value.trim();
+            const model = document.getElementById('systemModel').value.trim();
+            const partNum = document.getElementById('partNumber').value.trim() || 'Not provided / Will share label or description';
+            const condition = document.querySelector('input[name="condition"]:checked').value;
+            const notes = document.getElementById('notes').value.trim() || 'None';
+
+            const randomDigits = Math.floor(1000 + Math.random() * 9000);
+            const ticket = `NXM-2026-${randomDigits}`;
+
+            const summaryText = 
+`NEXA-MED EU RFQ TICKET: ${ticket}
+----------------------------------------
+CLIENT: ${name} (${country})
+CONTACT: ${contact}
+SYSTEM: ${model}
+PART NO (P/N): ${partNum}
+CONDITION: ${condition}
+NOTES: ${notes}
+----------------------------------------
+NexaMed | Wrocław, Poland (EU) | info@nexamed.eu | +48 516348719`;
+
+            document.getElementById('ticketId').textContent = ticket;
+            document.getElementById('rfqSummaryBox').textContent = summaryText;
+
+            document.getElementById('quoteForm').classList.add('hidden');
+            document.getElementById('quoteConfirmation').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function copyRfqSummary() {
+            const text = document.getElementById('rfqSummaryBox').textContent;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            const btnText = document.getElementById('copyBtnText');
+            btnText.textContent = 'Copied ✓';
+            setTimeout(() => {
+                const lang = document.documentElement.lang || 'en';
+                btnText.textContent = (translations[lang] && translations[lang].btn_copy) || 'Copy RFQ Summary for WhatsApp/Email';
+            }, 3000);
+
+            showToast('RFQ Summary copied! Ready to paste into WhatsApp (+48 516348719) or Email (info@nexamed.eu).');
+        }
+
+        function resetQuoteForm() {
+            document.getElementById('quoteForm').reset();
+            document.getElementById('quoteConfirmation').classList.add('hidden');
+            document.getElementById('quoteForm').classList.remove('hidden');
+        }
+
+        function triggerWhatsAppNotice(event) {
+            event.preventDefault();
+            document.getElementById('rfq-form').scrollIntoView({ behavior: 'smooth' });
+            showToast('WhatsApp Direct (+48 516348719): Fill out the quick RFQ below or paste your Part Number to connect.');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
